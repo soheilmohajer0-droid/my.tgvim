@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقویم سبز ایران | ۱۴۰۵</title>
+
+<style>
+@font-face {
+  font-family: Nazanin;
+  src: local("B Nazanin"), local("Nazanin");
+}
+
+:root {
+  --green: #285b45;
+  --dark: #173e30;
+  --light: #e7eee5;
+  --cream: #f7f6ed;
+  --gold: #c5a66a;
+  --text: #344b3d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Nazanin, Tahoma, serif;
+  font-size: 19px;
+}
+
+header {
+  background: linear-gradient(135deg,#173e30,#47785a);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  border-radius: 0 0 35px 35px;
+}
+
+header h1 {
+  font-size: 38px;
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 0;
+  color: #dce9dc;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  background: var(--green);
+  color: white;
+  font-family: inherit;
+  font-size: 19px;
+  padding: 9px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--dark);
+}
+
+.month-title {
+  font-size: 28px;
+  color: var(--dark);
+  font-weight: bold;
+}
+
+.calendar {
+  background: white;
+  padding: 15px;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #254a3012;
+  border: 1px solid #e0e9dc;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 7px;
+}
+
+.weekday {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 12px 2px;
+  border-radius: 9px;
+}
+
+.day {
+  min-height: 100px;
+  background: #f8faf6;
+  border: 1px solid #e6ede3;
+  border-radius: 11px;
+  padding: 8px 5px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.day:hover {
+  background: var(--light);
+  transform: translateY(-2px);
+}
+
+.day.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.number {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+.friday .number {
+  color: #b45a4d;
+}
+
+.holiday {
+  background: #f9eee9;
+  border-color: #ead0c8;
+}
+
+.event {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #53734f;
+  margin-top: 5px;
+}
+
+.holiday .event {
+  color: #a34e42;
+}
+
+.today {
+  outline: 2px solid var(--gold);
+}
+
+.details {
+  background: white;
+  border-right: 5px solid var(--green);
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 22px;
+  min-height: 85px;
+}
+
+.details h3 {
+  color: var(--green);
+  margin: 0 0 8px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 18px 5px;
+  font-size: 16px;
+}
+
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-left: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #849486;
+  font-size: 16px;
+}
+
+@media(max-width:600px) {
+  header h1 {font-size:29px}
+  .day {min-height:75px;padding:5px 2px}
+  .event {font-size:10px}
+  .number {font-size:18px}
+  .weekday {font-size:14px}
+  .top button {padding:8px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌿 تقویم سبز ایران 🌿</h1>
+  <p>روزشمار مناسبت‌های ملی، فرهنگی و تاریخی ایران</p>
+</header>
+
+<div class="container">
+
+  <div class="top">
+    <button onclick="changeMonth(-1)">ماه قبل ←</button>
+    <div class="month-title" id="monthTitle"></div>
+    <button onclick="changeMonth(1)">→ ماه بعد</button>
+  </div>
+
+  <div class="calendar">
+    <div class="grid" id="calendar"></div>
+  </div>
+
+  <div class="legend">
+    <span>🔴 تعطیل رسمی</span>
+    <span>🟢 مناسبت ملی و فرهنگی</span>
+    <span>🟡 روز انتخاب‌شده</span>
+  </div>
+
+  <div class="details" id="details">
+    <h3>تقویم ایران</h3>
+    برای مشاهده مناسبت‌ها روی یکی از روزها کلیک کنید.
+  </div>
+
+</div>
+
+<footer>
+  با عشق به فرهنگ و تاریخ ایران 🇮🇷
+  <br>
+  تقویم سال ۱۴۰۵
+</footer>
+
+<script>
+const months = [
+"فروردین","اردیبهشت","خرداد",
+"تیر","مرداد","شهریور",
+"مهر","آبان","آذر",
+"دی","بهمن","اسفند"
+];
+
+const weekdays = [
+"شنبه","یکشنبه","دوشنبه","سه‌شنبه",
+"چهارشنبه","پنجشنبه","جمعه"
+];
+
+const events = {
+"1-1":["جشن نوروز","تعطیل رسمی"],
+"1-2":["عید نوروز","تعطیل رسمی"],
+"1-3":["عید نوروز","تعطیل رسمی"],
+"1-4":["عید نوروز","تعطیل رسمی"],
+"1-12":["روز جمهوری اسلامی ایران","تعطیل رسمی"],
+"1-13":["روز طبیعت","تعطیل رسمی"],
+
+"2-1":["روز بزرگداشت سعدی"],
+"2-25":["روز بزرگداشت فردوسی"],
+
+"3-14":["رحلت امام خمینی (ره)","تعطیل رسمی"],
+"3-15":["قیام ۱۵ خرداد","تعطیل رسمی"],
+
+"4-7":["روز قوه قضائیه"],
+"4-14":["روز قلم"],
+
+"5-14":["روز ملی مشروطه"],
+
+"6-31":["آغاز هفته دفاع مقدس"],
+
+"7-20":["روز بزرگداشت حافظ"],
+
+"8-13":["روز دانش‌آموز","روز ملی مبارزه با استکبار جهانی"],
+"9-16":["روز دانشجو"],
+
+"10-9":["روز بصیرت و میثاق امت با ولایت"],
+
+"11-12":["بازگشت امام خمینی (ره)"],
+"11-22":["پیروزی انقلاب اسلامی","تعطیل رسمی"],
+
+"12-29":["روز ملی شدن صنعت نفت","تعطیل رسمی"]
+};
+
+let currentMonth = 1;
+let selected = null;
+
+function toPersianDigits(n) {
+  return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function monthLength(m) {
+  return m <= 6 ? 31 : m <= 11 ? 30 : 29;
+}
+
+// تاریخ آغاز سال ۱۴۰۵ برابر با ۲۱ مارس ۲۰۲۶ است.
+const start = new Date(Date.UTC(2026,2,21));
+
+function render() {
+  document.getElementById("monthTitle").textContent =
+    months[currentMonth-1] + " ۱۴۰۵";
+
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  weekdays.forEach(w=>{
+    const el=document.createElement("div");
+    el.className="weekday";
+    el.textContent=w;
+    calendar.appendChild(el);
+  });
+
+  // محاسبه روز هفته با تاریخ میلادی متناظر
+  const date = new Date(start);
+  let offset = 0;
+
+  for(let m=1;m<currentMonth;m++){
+    offset += monthLength(m);
+  }
+
+  date.setUTCDate(date.getUTCDate()+offset);
+
+  let firstDay = (date.getUTCDay()+1)%7;
+
+  for(let i=0;i<firstDay;i++){
+    const empty=document.createElement("div");
+    empty.className="day empty";
+    calendar.appendChild(empty);
+  }
+
+  const today = new Date();
+
+  for(let d=1;d<=monthLength(currentMonth);d++){
+    const key=currentMonth+"-"+d;
+    const ev=events[key] || [];
+    const friday=(firstDay+d-1)%7===6;
+
+    const el=document.createElement("div");
+    el.className="day";
+    if(friday) el.classList.add("friday");
+    if(ev.includes("تعطیل رسمی")) el.classList.add("holiday");
+
+    el.innerHTML=`
+      <div class="number">${toPersianDigits(d)}</div>
+      <div class="event">${ev.slice(0,2).join("<br>")}</div>
+    `;
+
+    el.onclick=()=>{
+      document.querySelectorAll(".day").forEach(x=>
+        x.classList.remove("today")
+      );
+      el.classList.add("today");
+
+      document.getElementById("details").innerHTML=`
+        <h3>${months[currentMonth-1]} ${toPersianDigits(d)} ۱۴۰۵</h3>
+        ${ev.length ? ev.map(x=>"🌿 "+x).join("<br>") :
+        "مناسبت ثبت‌شده‌ای برای این روز در فهرست تقویم وجود ندارد."}
+      `;
+    };
+
+    calendar.appendChild(el);
+  }
+}
+
+function changeMonth(direction){
+  currentMonth+=direction;
+  if(currentMonth>12) currentMonth=1;
+  if(currentMonth<1) currentMonth=12;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
